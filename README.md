@@ -10,6 +10,10 @@
 
 Built directly on top of OpenAI's official open-source `codex.exe app-server` JSON-RPC v2 protocol (`~/.codex`), `codex-rust` replaces the multi-process Electron frontend with a single GPU-accelerated Rust process (`eframe`/`egui`), eliminating **~96% of UI private memory** and cutting giant-thread reopen latency by up to **477× for first paint (`summary`)** and **33.6× for background full hydration (`full`, 4 turns)** via two-stage v2 pagination.
 
+<p align="center">
+  <img src="docs/codex-rust-demo.gif" alt="codex-rust v2.1.0 benchmark comparison: 1,428 MiB Electron (11 procs) vs 54 MiB Pure Rust GPU (1 proc) and 3.9 ms first paint vs 1,861.7 ms legacy hydration" width="900" />
+</p>
+
 > **Honest Scope & Engineering Trade-Offs**
 > This is **not** an official OpenAI product and **not** a drop-in replacement for every peripheral feature in the official Electron app (such as embedded browser preview, interactive PTY terminal tabs, realtime voice, computer-use overlays, or macro-pad firmware drivers).
 > `codex-rust` targets the **core daily coding workflow** — chat, streaming Markdown/code, diffs, thread-bound approvals, interactive agent questions, inline generated/attached images, and instant search across 10k+ sessions — at **~4% of the UI RAM footprint**.
