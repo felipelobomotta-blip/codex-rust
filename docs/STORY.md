@@ -79,6 +79,16 @@ It runs read-only against your own `~/.codex` threads and prints the exact paylo
 
 ---
 
+## 6. Even the Launch Videos & Soundtrack Were Vibe-Coded
+
+To show the whole end-to-end vibe-coding workflow, I didn't touch a traditional video editor either — even the launch films (`16:9` and `9:16`) and the README preview GIF were built in code:
+
+- **Motion & Layout:** Built as modular HTML + CSS + GSAP timelines using **HyperFrames**, with automated lint, contrast (`69/69` passing), and TikTok/Reels/Shorts safe-zone checks (`0 errors, 0 warnings`).
+- **Soundtrack & SFX:** Generated the minimalist dark electronic soundtrack locally on my **RTX 4050** via **MusicGen** (`facebook/musicgen-small`), normalized to `-16 LUFS` with **FFmpeg**, and timed curated SFX cues directly to the GSAP beats.
+- **Delivery:** Rendered to `1080p` H.264/AAC MP4s and converted the `16:9` cut into a 2-pass palette-optimized `3.34 MiB` GIF for the GitHub README via **FFmpeg**.
+
+---
+
 ## Honest Scope
 
 This doesn't try to clone every extra feature in the official Electron app (embedded browser preview, interactive PTY tabs, realtime voice, or macro-pad drivers). It's built for the **core daily coding loop** — fast, native, light, and MIT open source.
