@@ -1,5 +1,11 @@
 # codex-rust
 
+[![CI](https://github.com/felipelobomotta-blip/codex-rust/actions/workflows/ci.yml/badge.svg)](https://github.com/felipelobomotta-blip/codex-rust/actions/workflows/ci.yml)
+[![Rust 1.82+](https://img.shields.io/badge/Rust-1.82%2B-orange?logo=rust)](https://www.rust-lang.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Binary Size](https://img.shields.io/badge/Binary-6.7%20MiB-10a37f)](https://github.com/felipelobomotta-blip/codex-rust/releases)
+[![Zero Electron](https://img.shields.io/badge/Electron-0%20MiB-black)](#why-we-built-this-static-architecture-analysis)
+
 **A 6.7 MiB, 100% Pure Rust GPU Desktop Client for OpenAI Codex CLI on Windows — Zero Electron, Zero Chromium, Zero WebView2 (by default), Zero Node.js.**
 
 Built directly on top of OpenAI's official open-source `codex.exe app-server` JSON-RPC v2 protocol (`~/.codex`), `codex-rust` replaces the multi-process Electron frontend with a single GPU-accelerated Rust process (`eframe`/`egui`), eliminating **~96% of UI private memory** and cutting giant-thread reopen latency by up to **477× for first paint (`summary`)** and **33.6× for background full hydration (`full`, 4 turns)** via two-stage v2 pagination.
