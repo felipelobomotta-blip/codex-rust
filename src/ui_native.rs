@@ -1,6 +1,6 @@
-use crate::icons::{paint_icon, Icon};
+use crate::icons::{Icon, paint_icon};
 use crate::markdown::{
-    parse_markdown, render_diff_view, render_parsed_markdown, ParsedMarkdown, ThemePalette,
+    ParsedMarkdown, ThemePalette, parse_markdown, render_diff_view, render_parsed_markdown,
 };
 use codex_rust::platform;
 use codex_rust::protocol::{
@@ -636,9 +636,9 @@ impl CodexNativeApp {
             }
             match platform::write_atomic_image("uploads", "paste", "png", &png_bytes) {
                 Ok(path) => {
-                    let _ = tx.send(UiAsyncMsg::ImagesPicked(vec![path
-                        .to_string_lossy()
-                        .to_string()]));
+                    let _ = tx.send(UiAsyncMsg::ImagesPicked(vec![
+                        path.to_string_lossy().to_string(),
+                    ]));
                     ctx.request_repaint();
                 }
                 Err(e) => {
@@ -1197,7 +1197,7 @@ impl CodexNativeApp {
         self.pending_prompt = None;
         self.pending_thread_req_id = None;
         self.thread_load_gen = self.thread_load_gen.wrapping_add(1);
-        let gen = self.thread_load_gen;
+        let load_gen = self.thread_load_gen;
         self.active_thread_id = Some(tid.clone());
         // Restore active turn controls if this thread has an in-progress turn
         if let Some(running_turn) = self.running_turns.get(&tid).cloned() {
@@ -1221,7 +1221,7 @@ impl CodexNativeApp {
         self.stick_to_bottom = true;
 
         let res = match &self.bridge {
-            Some(b) => b.resume_thread(&tid, gen),
+            Some(b) => b.resume_thread(&tid, load_gen),
             None => Err(anyhow::anyhow!("Sem conexão com codex app-server")),
         };
         self.report_bridge_result("abrir conversa", res);
@@ -3101,9 +3101,9 @@ impl CodexNativeApp {
             if let (Some(tid), Some(cur)) =
                 (self.active_thread_id.clone(), self.older_cursor.clone())
             {
-                let gen = self.thread_load_gen;
+                let load_gen = self.thread_load_gen;
                 let res = match &self.bridge {
-                    Some(b) => b.load_turns_page(&tid, Some(&cur), 8, gen),
+                    Some(b) => b.load_turns_page(&tid, Some(&cur), 8, load_gen),
                     None => Err(anyhow::anyhow!("Desconectado")),
                 };
                 if self.report_bridge_result("carregar mensagens anteriores", res) {

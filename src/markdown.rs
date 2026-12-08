@@ -1,7 +1,7 @@
 use codex_rust::platform;
 use egui::{
-    text::LayoutJob, Color32, CornerRadius, FontFamily, FontId, Frame, Margin, RichText, Stroke,
-    TextFormat, Ui,
+    Color32, CornerRadius, FontFamily, FontId, Frame, Margin, RichText, Stroke, TextFormat, Ui,
+    text::LayoutJob,
 };
 
 #[derive(Clone, Copy)]

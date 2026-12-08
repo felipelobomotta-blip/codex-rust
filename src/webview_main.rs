@@ -3,7 +3,7 @@
 use base64::Engine;
 use codex_rust::protocol::{CodexBridge, ServerEvent};
 use codex_rust::{bench, platform};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -17,8 +17,8 @@ use tao::event_loop::{ControlFlow, EventLoopBuilder};
 #[cfg(target_os = "windows")]
 use tao::platform::windows::WindowExtWindows;
 use tao::window::{Icon, Window, WindowBuilder};
-use wry::http::{header::CONTENT_TYPE, Response};
 use wry::WebViewBuilder;
+use wry::http::{Response, header::CONTENT_TYPE};
 
 const INDEX_HTML: &str = include_str!("../ui/index.html");
 const CSP_HEADER: &str = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'";

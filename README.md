@@ -1,7 +1,7 @@
 # codex-rust
 
 [![CI](https://github.com/felipelobomotta-blip/codex-rust/actions/workflows/ci.yml/badge.svg)](https://github.com/felipelobomotta-blip/codex-rust/actions/workflows/ci.yml)
-[![Rust 1.82+](https://img.shields.io/badge/Rust-1.82%2B-orange?logo=rust)](https://www.rust-lang.org/)
+[![Rust 1.85+](https://img.shields.io/badge/Rust-1.85%2B-orange?logo=rust)](https://www.rust-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Binary Size](https://img.shields.io/badge/Binary-6.7%20MiB-10a37f)](https://github.com/felipelobomotta-blip/codex-rust/releases)
 [![Zero Electron](https://img.shields.io/badge/Electron-0%20MiB-black)](#why-we-built-this-static-architecture-analysis)

@@ -1,4 +1,4 @@
-use egui::{pos2, vec2, Color32, Painter, Pos2, Rect, Stroke, Vec2};
+use egui::{Color32, Painter, Pos2, Rect, Stroke, Vec2, pos2, vec2};
 
 #[derive(Clone, Copy)]
 pub enum Icon {

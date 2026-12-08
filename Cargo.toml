@@ -1,8 +1,8 @@
 [package]
 name = "codex-rust"
 version = "2.1.0"
-edition = "2021"
-rust-version = "1.82"
+edition = "2024"
+rust-version = "1.85"
 license = "MIT"
 description = "Pure Rust GPU Desktop Client for OpenAI Codex CLI (Zero Electron, Zero Chromium, Zero WebView2 by default, Zero Node.js) with 2-stage v2 pagination."
 
