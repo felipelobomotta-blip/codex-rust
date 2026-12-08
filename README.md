@@ -14,6 +14,8 @@ Built directly on top of OpenAI's official open-source `codex.exe app-server` JS
   <img src="docs/codex-rust-demo.gif" alt="codex-rust v2.1.0 benchmark comparison: 1,428 MiB Electron (11 procs) vs 54 MiB Pure Rust GPU (1 proc) and 3.9 ms first paint vs 1,861.7 ms legacy hydration" width="900" />
 </p>
 
+> **The Backstory:** I'm a curious vibe coder who thought Codex Desktop felt way too heavy on Windows and tried rebuilding the UI in Rust with **Neon**, **GPT Astra**, and **Fable 5.2**. Read the full thought process (including the WebView2 detours and the 3 rounds of security/systems review): **[`docs/STORY.md`](docs/STORY.md)**.
+
 > **Honest Scope & Engineering Trade-Offs**
 > This is **not** an official OpenAI product and **not** a drop-in replacement for every peripheral feature in the official Electron app (such as embedded browser preview, interactive PTY terminal tabs, realtime voice, computer-use overlays, or macro-pad firmware drivers).
 > `codex-rust` targets the **core daily coding workflow** — chat, streaming Markdown/code, diffs, thread-bound approvals, interactive agent questions, inline generated/attached images, and instant search across 10k+ sessions — at **~4% of the UI RAM footprint**.
