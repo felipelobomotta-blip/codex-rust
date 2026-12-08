@@ -1,0 +1,59 @@
+[package]
+name = "codex-rust"
+version = "2.1.0"
+edition = "2021"
+rust-version = "1.82"
+license = "MIT"
+description = "Pure Rust GPU Desktop Client for OpenAI Codex CLI (Zero Electron, Zero Chromium, Zero WebView2 by default, Zero Node.js) with 2-stage v2 pagination."
+
+[features]
+default = []
+webview = ["dep:tao", "dep:wry"]
+self-test = []
+
+[[bin]]
+name = "codex-rust"
+path = "src/main.rs"
+
+[[bin]]
+name = "codex-rust-webview"
+path = "src/webview_main.rs"
+required-features = ["webview"]
+
+[dependencies]
+eframe = { version = "0.31", default-features = true }
+egui = "0.31"
+raw-window-handle = "0.6"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
+arboard = "3.4"
+rfd = "0.15"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sysinfo = "0.33"
+base64 = "0.22"
+anyhow = "1.0"
+tao = { version = "0.32", optional = true }
+wry = { version = "0.50", optional = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Security",
+    "Win32_System_JobObjects",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
